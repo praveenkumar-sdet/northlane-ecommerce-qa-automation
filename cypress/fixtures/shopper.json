@@ -1,0 +1,23 @@
+{
+  "valid": {
+    "email": "demo@example.test",
+    "password": "Demo123!"
+  },
+  "invalid": {
+    "email": "wrong@example.test",
+    "password": "Wrong123!"
+  },
+  "registration": {
+    "name": "Portfolio Shopper",
+    "password": "Demo123!"
+  },
+  "delivery": {
+    "name": "Demo Shopper",
+    "address": "Synthetic Street 1",
+    "postalCode": "10001"
+  },
+  "coupons": {
+    "valid": "WELCOME10",
+    "invalid": "INVALID"
+  }
+}
