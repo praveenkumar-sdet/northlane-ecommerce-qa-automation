@@ -51,7 +51,34 @@ Synthetic demo account: demo@example.test / Demo123! (never use real credentials
 | Mobile viewport | Yes | N/A |
 
 ## Quality and evidence
-The previous single-spec implementation passed 8 browser tests and 5 API test groups in GitHub Actions. The modular refactor is verified separately by the latest Actions run. Screenshots and videos are uploaded by the workflow.
+Verified modular regression: **8 Cypress tests and 5 API test groups passed, 0 failed** in [GitHub Actions run #14](https://github.com/praveenkumar-sdet/northlane-ecommerce-qa-automation/actions/runs/50897077714). The workflow uploads Cypress video evidence. See the [Actions tab](https://github.com/praveenkumar-sdet/northlane-ecommerce-qa-automation/actions) for the latest result.
+
+### Cypress test specifications
+
+| Spec | Test scenario | Main assertions |
+|---|---|---|
+| auth.cy.ts | Invalid credentials, valid login, logout | Invalid error, welcome message, signed-out confirmation |
+| auth.cy.ts | New user registration | Unique synthetic email; welcome shows registered name |
+| products.cy.ts | Search, no results, category, sort | Matching item count, empty state, audio category count, lowest price item first |
+| products.cy.ts | Stock filtering and details | Sold-out add button disabled, out-of-stock item filtered, correct product title |
+| products.cy.ts | Wishlist add and remove | Update confirmation, displayed item, empty state after removal |
+| cart.cy.ts | Quantity, coupons, removal | Cart count, $58.00 total, invalid coupon, $52.20 discounted total, restored total, empty cart |
+| cart.cy.ts | Mobile shopping at 390×844 | Products visible, cart count updates, item in cart |
+| checkout.cy.ts | Guest gate and authenticated purchase | Sign-in required, order confirmed, correct product in order history, cart emptied |
+
+### API contract specifications
+
+Native Node tests use separate cookie-backed clients and an ephemeral local server.
+
+| Test group | Key checks |
+|---|---|
+| Catalog | Six products, search, category sort, stock filter, 404 missing product |
+| Authentication | 401 invalid login, 201 registration, 409 duplicate, logout, 200 valid login |
+| Wishlist | Add/remove and separate-session isolation |
+| Cart | Reject sold-out item, negative/fractional/excess quantities, invalid coupon; correct totals and removal |
+| Checkout | 401 guest, 400 missing address, 201 order, total, cart cleared, stock reduced, order history, reject empty checkout |
+
+Cypress focuses on visible customer outcomes; the API suite covers additional negative and boundary conditions. No real payment gateway, physical mobile device, performance benchmark or accessibility audit is included.
 
 ## Security and limitations
 Demo sessions are local, password hashes use scrypt, and checkout does not request payment information. Production readiness would require persistence, robust session rotation, CSRF controls, rate limiting, access controls, monitoring, accessibility audits and a full threat model.
