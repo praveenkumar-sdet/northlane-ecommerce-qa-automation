@@ -5,7 +5,7 @@ const nav=(id:string)=>by(id+'-nav').click();
 const login=()=>{nav('account');by('email').type('demo@example.test');by('password').type('Demo123!');by('auth-form').submit();by('message').should('contain','Welcome');};
 const add=(id:string)=>product(id).find('[data-add]').click();
 describe('Northlane end-to-end store',()=>{
- beforeEach(()=>cy.visit('/'));
+ beforeEach(()=>{cy.visit('/');by('products').should('be.visible');by('account-nav').should('be.enabled');});
  it('searches, checks empty results and sorts price',()=>{
   by('search').type('headphones');by('products').find('article').should('have.length',1);
   product('a1').should('contain','Orbit');
