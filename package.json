@@ -1,0 +1,14 @@
+{
+  "name": "northlane-ecommerce-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test:api": "node --test contract.test.mjs",
+    "test:e2e": "cypress run",
+    "test:open": "cypress open",
+    "test": "npm run test:api"
+  },
+  "devDependencies": {"cypress":"14.5.4","typescript":"5.8.3"}
+}
