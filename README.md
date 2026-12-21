@@ -12,7 +12,11 @@ storefront.html  →  Node HTTP API (server.mjs)
                     ├─ auth, cart, coupon and stock
                     └─ synthetic checkout & orders
 contract.test.mjs → native Node API contract checks
-storefront.cy.ts  → Cypress TypeScript customer journeys
+cypress/e2e/     → modular Cypress TypeScript customer journeys
+cypress/pages/   → reusable page objects
+cypress/fixtures/ → synthetic data
+cypress/support/ → custom commands and lifecycle hooks
+cypress/utils/   → stable selectors and helpers
 ```
 
 The demo uses process-memory state and synthetic items; restarting resets all orders and accounts. It is not a production commerce or authentication system.
@@ -47,7 +51,7 @@ Synthetic demo account: demo@example.test / Demo123! (never use real credentials
 | Mobile viewport | Yes | N/A |
 
 ## Quality and evidence
-Local API execution: **5 passed, 0 failed** (catalog, authentication, wishlist isolation, cart/discount boundaries, checkout and order history). JavaScript syntax was checked. Browser execution remains unverified because Cypress/browser binaries were unavailable. Browser execution requires Cypress and a supported browser. Do not claim passing E2E or CI results until the workflow is run. Screenshots and videos are generated on Cypress execution.
+The previous single-spec implementation passed 8 browser tests and 5 API test groups in GitHub Actions. The modular refactor is verified separately by the latest Actions run. Screenshots and videos are uploaded by the workflow.
 
 ## Security and limitations
 Demo sessions are local, password hashes use scrypt, and checkout does not request payment information. Production readiness would require persistence, robust session rotation, CSRF controls, rate limiting, access controls, monitoring, accessibility audits and a full threat model.

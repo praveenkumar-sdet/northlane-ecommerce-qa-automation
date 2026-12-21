@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "types": [
       "cypress",
       "node"
@@ -12,6 +12,7 @@
     "strict": true
   },
   "include": [
-    "*.ts"
+    "*.ts",
+    "cypress/**/*.ts"
   ]
 }
