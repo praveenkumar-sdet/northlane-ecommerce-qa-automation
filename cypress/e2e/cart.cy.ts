@@ -24,6 +24,7 @@ describe('Shopping cart and discounts', () => {
     cy.viewport(390, 844);
     by('products').should('be.visible');
     shop.add('t1');
+    by('cart-nav').should('contain', '(1)');
     cart.open();
     by('cart-t1').should('be.visible');
   });
